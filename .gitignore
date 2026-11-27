@@ -23,6 +23,11 @@ installer_temp/
 *.zip
 *.tar.gz
 
+# Office 臨時暫存
+~$*.pptx
+~$*.docx
+~$*.xlsx
+
 # Arduino / 編譯暫存
 *.bin
 *.elf
