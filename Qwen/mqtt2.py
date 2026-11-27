@@ -8,7 +8,8 @@ import threading
 import time
 import http.server
 import socketserver
-import winsound  # ★ Python 內建音效模組，直接由電腦精準播放 WAV 並等待結束
+import winsound
+import shutil  # ★ Python 內建音效模組，直接由電腦精準播放 WAV 並等待結束
 
 # 解決 OMP Error #15 衝突
 os.environ["KMP_DUPLICATE_LIB_OK"] = "TRUE"
@@ -83,7 +84,7 @@ TTS_WAV = "response.wav"
 LATEST_PHOTO = "latest_photo.jpg"
 has_new_photo = False
 
-FFMPEG_PATH = r"C:\ffmpeg\bin\ffmpeg.exe" 
+FFMPEG_PATH = shutil.which("ffmpeg") or r"C:\ffmpeg\bin\ffmpeg.exe" 
 
 # ================= 讀取本地播放清單 =================
 # 預設內建歌單（若同目錄有 playlist.txt 則會自動載入覆蓋）

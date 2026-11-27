@@ -8,6 +8,7 @@ import threading
 import time
 import http.server
 import socketserver
+import shutil
 
 # 解決 OMP Error #15 衝突
 os.environ["KMP_DUPLICATE_LIB_OK"] = "TRUE"
@@ -91,7 +92,7 @@ TTS_WAV = "response.wav"
 LATEST_PHOTO = "latest_photo.jpg"
 has_new_photo = False
 
-FFMPEG_PATH = r"C:\ffmpeg\bin\ffmpeg.exe" 
+FFMPEG_PATH = shutil.which("ffmpeg") or r"C:\ffmpeg\bin\ffmpeg.exe" 
 
 # ================= 讀取本地播放清單 =================
 playlist_dict = {}

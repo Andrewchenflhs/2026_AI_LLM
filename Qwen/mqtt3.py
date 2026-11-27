@@ -10,6 +10,7 @@ import http.server
 import socketserver
 import functools
 import winsound
+import shutil
 
 # ★ 強制將工作目錄鎖定在 Python 腳本所在的資料夾，防止 HTTP 伺服器找不到 response.wav！
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -28,14 +29,14 @@ if os.name == 'nt':
 
 # ================= 網路與伺服器設定 =================
 HOST = "0.0.0.0"
-PC_IP = "172.20.10.11"    
-ESP32_IP = "172.20.10.4"  
+PC_IP = "172.20.10.2"    
+ESP32_IP = "172.20.10.3"  
 
 MIC_PORT = 5002
 TEXT_PORT = 5003       
 IMAGE_PORT = 5004      
 HTTP_PORT = 8000          
-LM_STUDIO_URL = "http://127.0.0.1:1234/v1"
+LM_STUDIO_URL = "http://127.0.0.1:1235/v1"
 
 # ★ 用來追蹤 ESP32 是否有成功連進來下載語音的事件鎖
 esp32_downloaded_event = threading.Event()
@@ -93,7 +94,8 @@ TTS_WAV = "response.wav"
 LATEST_PHOTO = "latest_photo.jpg"
 has_new_photo = False
 
-FFMPEG_PATH = r"C:\ffmpeg\bin\ffmpeg.exe" 
+# 自動尋找系統中的 ffmpeg，若找不到則嘗試備用路徑
+FFMPEG_PATH = shutil.which("ffmpeg") or r"C:\ffmpeg\bin\ffmpeg.exe" 
 
 # ================= 讀取本地播放清單 =================
 playlist_dict = {
@@ -288,10 +290,19 @@ def create_tts_with_retry(text):
     return False
 
 def convert_to_wav():
-    if os.path.exists(TTS_WAV): os.remove(TTS_WAV)
+    if os.path.exists(TTS_WAV): 
+        try: os.remove(TTS_WAV)
+        except: pass
+    if not FFMPEG_PATH or not os.path.exists(FFMPEG_PATH):
+        print(f"[錯誤] 找不到 ffmpeg！嘗試路徑: {FFMPEG_PATH}")
+        return False
     cmd = [FFMPEG_PATH, "-y", "-i", TTS_MP3, "-ar", "16000", "-ac", "1", "-c:a", "pcm_s16le", TTS_WAV]
-    res = subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
-    return res.returncode == 0
+    try:
+        res = subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
+        return res.returncode == 0
+    except Exception as e:
+        print(f"[錯誤] 轉檔失敗: {e}")
+        return False
 
 def send_text_to_esp32(text):
     try:
