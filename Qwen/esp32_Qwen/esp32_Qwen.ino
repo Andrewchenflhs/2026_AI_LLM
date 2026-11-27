@@ -10,7 +10,7 @@
 // ================= 網路設定 =================
 const char* ssid = "Andrew";         
 const char* password = "allenaroot"; 
-const char* PC_IP = "172.20.10.11"; // ★ 請確認這與電腦端的 IP 相同
+const char* PC_IP = "172.20.10.2"; // ★ 請確認這與電腦端的 IP 相同
 
 const uint16_t MIC_PORT = 5002;
 const uint16_t TEXT_PORT = 5003;
