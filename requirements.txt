@@ -1,0 +1,16 @@
+# AI 與 LLM 串接
+openai>=1.0.0
+google-genai>=0.1.0
+
+# 語音辨識與語音合成
+faster-whisper>=1.0.0
+edge-tts>=6.1.0
+
+# 通訊與網路協定
+paho-mqtt>=1.6.0
+requests>=2.30.0
+httpx>=0.25.0
+urllib3>=2.0.0
+
+# 輔助工具
+keyboard>=0.13.5

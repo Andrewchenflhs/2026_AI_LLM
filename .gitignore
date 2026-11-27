@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.env
+.venv/
+venv/
+ENV/
+build/
+dist/
+
+# 音訊與影像臨時檔案
+*.wav
+*.mp3
+*.jpg
+*.jpeg
+*.png
+!Qwen/latest_photo.jpg
+
+# 安裝檔暫存與大檔案
+installer_temp/
+*.exe
+*.zip
+*.tar.gz
+
+# Arduino / 編譯暫存
+*.bin
+*.elf
+*.hex
+.vscode/
+.idea/
+
+# 系統快取
+Thumbs.db
+Desktop.ini
+.DS_Store

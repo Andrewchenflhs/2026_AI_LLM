@@ -1,0 +1,4 @@
+pip install openai
+
+mqtt2.py 搭配gemini_LCD_SD_14 回傳的聲音由電腦撥放
+mqtt3.py 搭配esp32_Qwen，可以正常把AI回傳的文字正確由esp32撥放
